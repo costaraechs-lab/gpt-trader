@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="GPT Trader — manual OTC market analysis assistant">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>GPT TRADER</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">GT</div>
+      <div class="brand-copy"><strong>GPT TRADER</strong><span>MARKET INTELLIGENCE</span></div>
+      <div class="status"><i></i> DEMO MODE</div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR TRADING ASSISTANT</p>
+          <h1>Trade with a<br><em>clearer view.</em></h1>
+          <p class="subtext">Market analysis for manual Pocket Option trading.</p>
+        </div>
+        <div class="orb"><span>✦</span></div>
+      </section>
+
+      <section class="market-card panel">
+        <div class="section-top">
+          <div><p class="eyebrow">SELECTED MARKET</p><h2>EUR/USD <span class="otc">OTC</span></h2></div>
+          <button class="icon-button" id="refreshBtn" aria-label="Refresh demo view">↻</button>
+        </div>
+        <div class="market-meta">
+          <span><b class="live-dot"></b> Demo workspace</span>
+          <span>Price feed: <b>Not connected</b></span>
+        </div>
+        <div class="chart-placeholder">
+          <div class="chart-label">MARKET CHART</div>
+          <svg viewBox="0 0 340 112" preserveAspectRatio="none" role="img" aria-label="Illustrative chart placeholder">
+            <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2bd69b" stop-opacity=".22"/><stop offset="1" stop-color="#2bd69b" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 82 L24 74 L43 80 L62 56 L82 63 L101 42 L123 54 L144 35 L164 49 L184 31 L204 42 L224 22 L245 37 L264 27 L284 44 L306 20 L340 29 L340 112 L0 112Z" fill="url(#fade)"/>
+            <path d="M0 82 L24 74 L43 80 L62 56 L82 63 L101 42 L123 54 L144 35 L164 49 L184 31 L204 42 L224 22 L245 37 L264 27 L284 44 L306 20 L340 29" fill="none" stroke="#2bd69b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="chart-note">Illustrative graphic — no live prices</div>
+        </div>
+      </section>
+
+      <section class="signal-card panel">
+        <div class="section-top">
+          <div><p class="eyebrow">LATEST SIGNAL</p><h2>Analysis result</h2></div>
+          <span class="demo-tag">SAMPLE</span>
+        </div>
+        <div class="signal-empty" id="signalDisplay">
+          <div class="signal-icon">◎</div>
+          <div><strong>NO LIVE SIGNAL</strong><p>Connect a verified market feed and analysis engine before generating real signals.</p></div>
+        </div>
+        <div class="strength-row"><span>Signal confidence</span><b>—</b></div>
+        <div class="meter"><span></span></div>
+        <div class="signal-details">
+          <div><small>Suggested expiry</small><strong id="expirySummary">1 minute</strong></div>
+          <div><small>Direction</small><strong>Awaiting analysis</strong></div>
+        </div>
+        <label class="field-label" for="expiry">Preferred analysis timeframe</label>
+        <select id="expiry">
+          <option value="30 seconds">30 seconds</option>
+          <option value="1 minute" selected>1 minute</option>
+          <option value="2 minutes">2 minutes</option>
+          <option value="5 minutes">5 minutes</option>
+          <option value="15 minutes">15 minutes</option>
+        </select>
+        <button class="primary-button" id="analyzeBtn">ANALYSE MARKET <span>→</span></button>
+        <p class="fine-print" id="statusMessage">Analysis is unavailable until a verified EUR/USD OTC data source is connected.</p>
+      </section>
+
+      <section class="panel info-panel">
+        <div class="section-top"><div><p class="eyebrow">WORKSPACE</p><h2>Market overview</h2></div></div>
+        <div class="overview-grid">
+          <div><small>Market trend</small><strong>—</strong></div>
+          <div><small>RSI</small><strong>—</strong></div>
+          <div><small>Moving average</small><strong>—</strong></div>
+          <div><small>Data status</small><strong class="muted-value">Offline</strong></div>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-top"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>Signal history</h2></div><span class="count" id="historyCount">0</span></div>
+        <div id="historyList" class="history-empty">Your analysed signals will appear here.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a class="active" href="#top"><span>⌂</span>Home</a>
+      <a href="#signalDisplay"><span>◉</span>Signals</a>
+      <a href="#historyList"><span>◷</span>History</a>
+      <button id="installBtn" hidden><span>＋</span>Install</button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

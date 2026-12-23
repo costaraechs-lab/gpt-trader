@@ -1,0 +1,11 @@
+{
+  "name": "GPT Trader",
+  "short_name": "GPT Trader",
+  "description": "Manual OTC market analysis assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07110f",
+  "theme_color": "#07110f",
+  "orientation": "portrait",
+  "icons": []
+}
