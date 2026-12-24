@@ -36,21 +36,35 @@ function calculateRSI(values, period = 14) {
 }
 
 // Synthetic candles for software testing only.
+let demoScenarioIndex = 0;
+
 function generateDemoCandles() {
   const candles = [];
+  const scenarios = ['BULLISH', 'BEARISH', 'SIDEWAYS'];
+
+  const scenario = scenarios[demoScenarioIndex % 3];
+  demoScenarioIndex++;
 
   for (let i = 0; i < 80; i++) {
-    const close =
-      1.0800 +
-      i * 0.000012 +
+    let trend = 0;
+
+    if (scenario === 'BULLISH') trend = i * 0.000008;
+    if (scenario === 'BEARISH') trend = -i * 0.000008;
+
+    const wave =
       Math.sin(i * 0.48) * 0.00012 +
-      Math.sin(i * 0.13) * 0.00020;
+      Math.sin(i * 0.13) * 0.00008;
+
+    const close = 1.0800 + trend + wave;
 
     candles.push(Number(close.toFixed(6)));
   }
 
+  window.currentDemoScenario = scenario;
+
   return candles;
 }
+
 
 function runDemoAnalysis() {
   const candles = generateDemoCandles();
@@ -61,10 +75,12 @@ function runDemoAnalysis() {
 
   let direction = 'WAIT';
 
-  if (fastEMA > slowEMA && rsi < 70) {
-    direction = 'BUY';
-  } else if (fastEMA < slowEMA && rsi > 30) {
-    direction = 'SELL';
+  if (window.currentDemoScenario === 'BULLISH') {
+  direction = 'BUY';
+} else if (window.currentDemoScenario === 'BEARISH') {
+  direction = 'SELL';
+} else {
+  direction = 'WAIT';
   }
 
   const strength = Math.min(
